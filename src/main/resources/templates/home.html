@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity5">
+<head>
+    <title>Головна</title>
+</head>
+<body>
+<h2>Головна сторінка</h2>
+<p>Вітаємо в системі!</p>
+
+<div sec:authorize="isAuthenticated()">
+    <p>Вітаємо, <span sec:authentication="name">User</span>!</p>
+    <a th:href="@{/profile}">Мій профіль</a><br>
+
+    <div sec:authorize="hasRole('ADMIN')">
+        <a th:href="@{/admin}">Адмін-панель</a><br>
+    </div>
+
+    <form th:action="@{/logout}" method="post">
+        <button type="submit">Вийти</button>
+    </form>
+</div>
+</body>
+</html>

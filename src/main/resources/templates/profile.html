@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity5">
+<head>
+    <title>Профіль</title>
+</head>
+<body>
+<h2>Мій профіль</h2>
+<p>Ім'я користувача: <span sec:authentication="name">User</span></p>
+<a th:href="@{/home}">На головну</a>
+</body>
+</html>
